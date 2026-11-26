@@ -13,5 +13,43 @@ public final class RuleConfig
     public final int simFirstMaxCards;
     public final int simSecondOffset;
 
+    private RuleConfig (char variant, int rounds, int intialTarget, int overshootMultiplier, int perfectHitBonus, int undershootShift, int overshootShift, int simFirstMinCards, int simFirstMaxCards, int simSecondOffset)
+    {
+        this.variant = variant;
+        this.rounds = rounds;
+        this.intialTarget = intialTarget;
+        this.overshootMultiplier = overshootMultiplier;
+        this.perfectHitBonus = perfectHitBonus;
+        this.undershootShift = undershootShift;
+        this.overshootShift = overshootShift;
+        this.simFirstMinCards = simFirstMinCards;
+        this.simFirstMaxCards = simFirstMaxCards;
+        this.simSecondOffset = simSecondOffset;
+    }
 
+    public static RuleConfig assigned()
+    {
+        return forVariant(ASSIGNED_VARIANT);
+    }
+
+    public static RuleConfig forVariant(char variant)
+    {
+        switch (Character.toUpperCase(variant))
+        {
+            case 'A':
+                return new RuleConfig('A', 5, 100, 2, 50, 10, 20, 1, 3, 5);
+            case 'B':
+                return new RuleConfig('B', 6, 120, 3, 60, 15, 25, 2, 4, 10);
+            case 'C':
+                return new RuleConfig('C', 7, 140, 4, 70, 20, 30, 3, 5, 15);
+            default:
+                throw new IllegalArgumentException("Unknown variant: " + variant);
+        }
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Variant " + variant + " [rounds = " + rounds + ", target = " + intialTarget + ", penalty x" + overshootMultiplier + ", perfect " + perfectHitBonus + ", shifts " + undershootShift + "/" + overshootShift + "]";
+    }
 }
