@@ -4,7 +4,7 @@ public final class RuleConfig
 
     public final char variant;
     public final int rounds;
-    public final int intialTarget;
+    public final int initialTarget;
     public final int overshootMultiplier;
     public final int perfectHitBonus;
     public final int undershootShift;
@@ -13,11 +13,11 @@ public final class RuleConfig
     public final int simFirstMaxCards;
     public final int simSecondOffset;
 
-    private RuleConfig (char variant, int rounds, int intialTarget, int overshootMultiplier, int perfectHitBonus, int undershootShift, int overshootShift, int simFirstMinCards, int simFirstMaxCards, int simSecondOffset)
+    private RuleConfig (char variant, int rounds, int initialTarget, int overshootMultiplier, int perfectHitBonus, int undershootShift, int overshootShift, int simFirstMinCards, int simFirstMaxCards, int simSecondOffset)
     {
         this.variant = variant;
         this.rounds = rounds;
-        this.intialTarget = intialTarget;
+        this.initialTarget = initialTarget;
         this.overshootMultiplier = overshootMultiplier;
         this.perfectHitBonus = perfectHitBonus;
         this.undershootShift = undershootShift;
@@ -50,6 +50,6 @@ public final class RuleConfig
     @Override
     public String toString()
     {
-        return "Variant " + variant + " [rounds = " + rounds + ", target = " + intialTarget + ", penalty x" + overshootMultiplier + ", perfect " + perfectHitBonus + ", shifts " + undershootShift + "/" + overshootShift + "]";
+        return "Variant " + variant + " [rounds = " + rounds + ", target = " + initialTarget + ", penalty x" + overshootMultiplier + ", perfect " + perfectHitBonus + ", shifts " + undershootShift + "/" + overshootShift + "]";
     }
 }
