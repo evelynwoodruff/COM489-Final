@@ -16,6 +16,13 @@ public final class Round
 
     public RoundResult play(Player first, Player second, int target)
     {
+        return play(first, second, target, null);
+    }
+
+
+    // @param listener
+    public RoundResult play(Player first, Player second, int target, RoundListener listener)
+    {
         deck.restockAndShuffle();
 
         int firstGuess = first.chooseGuess(target, deck.remaining(),
@@ -23,6 +30,10 @@ public final class Round
         Hand firstHand = drawHand(firstGuess);
         int firstTotal = firstHand.bestTotal(target);
         int firstScore = ScoreCalculator.score(firstTotal, target, config);
+        if (listener != null)
+        {
+            listener.onFirstPlayerDrew(first, firstHand, firstTotal, firstScore, target);
+        }
 
         // The second player sees the first player's guess before choosing.
         int secondGuess = second.chooseGuess(target, deck.remaining(), firstGuess);
